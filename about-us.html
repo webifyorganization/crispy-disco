@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | PathSoft IT Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue-primary: #007bff;
+            --blue-dark: #0056b3;
+            --text-main: #1a1a1a;
+            --text-light: #6c757d;
+            --bg-gray: #f8f9fa;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Google Sans; font-weight: 400; }
+        body { color: var(--text-main); line-height: 1.6; }
+
+        /* --- SHARED HEADER (Same as Landing) --- */
+        header {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+        .logo { font-size: 26px; font-weight: 700; text-decoration: none; color: #000; }
+        .logo span { color: var(--blue-primary); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 500; font-size: 15px; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--blue-primary); }
+
+        /* --- BREADCRUMB HEADER --- */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 8%;
+            color: #fff;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 45px; margin-bottom: 10px; }
+        .breadcrumb { font-size: 14px; opacity: 0.8; }
+        .breadcrumb a { color: #fff; text-decoration: none; }
+        .breadcrumb span { margin: 0 10px; }
+
+        /* --- MISSION SECTION --- */
+        .section-padding { padding: 100px 8%; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 20px 20px 0 var(--blue-primary);
+        }
+        .tagline { color: var(--blue-primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 15px; }
+        .about-content h2 { font-size: 36px; margin-bottom: 25px; line-height: 1.2; }
+        .about-content p { color: var(--text-light); margin-bottom: 20px; }
+
+        /* --- VALUES SECTION --- */
+        .values { background: var(--bg-gray); text-align: center; }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .value-card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .value-card i { font-size: 40px; color: var(--blue-primary); margin-bottom: 20px; }
+        .value-card:hover { transform: translateY(-10px); }
+
+        /* --- TEAM SECTION --- */
+        .team { text-align: center; }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .team-member {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        .team-member img { width: 100%; display: block; filter: grayscale(100%); transition: var(--transition); }
+        .team-info {
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+        .team-member:hover img { filter: grayscale(0%); transform: scale(1.05); }
+        .team-info h4 { font-size: 18px; margin-bottom: 5px; }
+        .team-info span { color: var(--blue-primary); font-size: 14px; font-weight: 600; }
+
+        /* --- FOOTER (Same as Landing) --- */
+        footer { background: #111; color: #fff; padding: 80px 8% 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 30px; text-align: center; color: #555; margin-top: 50px; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .page-header h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Path<span>Soft</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <div class="search-icon"><i class="fas fa-search"></i></div>
+    </header>
+
+    <section class="page-header">
+        <h1>About Our Company</h1>
+        <div class="breadcrumb">
+            <a href="index.html">Home</a> <span>/</span> About Us
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Team Work">
+            </div>
+            <div class="about-content">
+                <span class="tagline">Who We Are</span>
+                <h2>Driving Innovation in the <br> Digital Landscape</h2>
+                <p>PathSoft was founded on the principle that technology should empower businesses, not complicate them. For over a decade, we have partnered with startups and Fortune 500 companies alike to deliver scalable software.</p>
+                <p>Our mission is to provide sustainable, high-performance IT solutions that allow our clients to focus on what they do best: growing their business.</p>
+                <div style="margin-top: 30px;">
+                    <i class="fas fa-check-circle" style="color:var(--blue-primary); margin-right: 10px;"></i> Professional Consultants<br>
+                    <i class="fas fa-check-circle" style="color:var(--blue-primary); margin-right: 10px;"></i> 24/7 Global Tech Support<br>
+                    <i class="fas fa-check-circle" style="color:var(--blue-primary); margin-right: 10px;"></i> Agile Development Methodologies
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding values">
+        <span class="tagline">Our Core Values</span>
+        <h2 style="margin-bottom: 40px;">The Principles We Live By</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Innovation</h3>
+                <p>Constantly pushing boundaries to find better, faster solutions.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Integrity</h3>
+                <p>Building trust through transparent communication and honesty.</p>
+            </div>
+            <div class="value-card">
+                <i class="fas fa-users"></i>
+                <h3>Teamwork</h3>
+                <p>Collaborating across borders to achieve extraordinary results.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding team">
+        <span class="tagline">Expert People</span>
+        <h2>Meet Our Leadership</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="CEO">
+                <div class="team-info">
+                    <h4>Johnathan Smith</h4>
+                    <span>CEO & Founder</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="CTO">
+                <div class="team-info">
+                    <h4>Rebecca Moore</h4>
+                    <span>Chief Tech Officer</span>
+                </div>
+            </div>
+            <div class="team-member">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Manager">
+                <div class="team-info">
+                    <h4>Michael Chen</h4>
+                    <span>Head of Analytics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color:#fff; margin-bottom: 25px;">Path<span>Soft</span></div>
+                <p>We are a global IT solutions provider committed to delivering excellence through innovation.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul style="list-style: none; color: #999;">
+                    <li>About Us</li>
+                    <li>Our Team</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Solutions</h4>
+                <ul style="list-style: none; color: #999;">
+                    <li>Cloud Dev</li>
+                    <li>Corporate IT</li>
+                    <li>Call Center</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <div style="display: flex; gap: 15px;">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-twitter"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 PathSoft IT Solutions.</div>
+    </footer>
+
+</body>
+</html>

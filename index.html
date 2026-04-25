@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathSoft | IT Solutions for Your Business</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue-primary: #007bff;
+            --blue-dark: #0056b3;
+            --text-main: #1a1a1a;
+            --text-light: #6c757d;
+            --bg-gray: #f8f9fa;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Google Sans;
+            font-weight: 400;
+        }
+
+        body { color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: var(--white);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+
+        .logo { font-size: 26px; font-weight: 700; color: #000; letter-spacing: -1px; }
+        .logo span { color: var(--blue-primary); }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-main); 
+            font-weight: 500; 
+            font-size: 15px;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--blue-primary); }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .search-icon { cursor: pointer; font-size: 18px; }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2100;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text-main);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), 
+                        url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+        }
+
+        .hero-content { max-width: 650px; }
+        .hero-content h1 { font-size: 56px; font-weight: 700; line-height: 1.1; margin-bottom: 25px; color: #222; }
+        .hero-content p { font-size: 18px; color: var(--text-light); margin-bottom: 35px; }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        .btn-blue { background: var(--blue-primary); color: #fff; margin-right: 15px; border: 2px solid var(--blue-primary); }
+        .btn-blue:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+        .btn-outline { border: 2px solid #ddd; color: var(--text-main); }
+        .btn-outline:hover { border-color: var(--blue-primary); color: var(--blue-primary); }
+
+        /* --- SERVICES SECTION --- */
+        .section-padding { padding: 100px 8%; text-align: center; }
+        .tagline { color: var(--blue-primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 15px; }
+        .section-title { font-size: 40px; margin-bottom: 60px; font-weight: 700; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+        .service-card:hover { transform: translateY(-10px); border-color: var(--blue-primary); }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: #fff;
+            font-size: 30px;
+        }
+        .icon-1 { background: #007bff; }
+        .icon-2 { background: #00a8ff; }
+        .icon-3 { background: #0056b3; }
+
+        /* --- WHY CHOOSE US (6 GRID) --- */
+        .choose-us { background: var(--bg-gray); }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: left;
+        }
+        .feature-item { margin-bottom: 20px; }
+        .feature-item h4 { font-size: 18px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .feature-num { color: var(--blue-primary); font-weight: 700; border-bottom: 2px solid var(--blue-primary); padding-bottom: 2px; }
+        .feature-item p { color: var(--text-light); font-size: 14px; }
+
+        /* --- STATS SECTION --- */
+        .stats-wrap {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 80px 8%;
+            background: #fff;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        .experience-circle {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 15px solid #f0f4f8;
+            border-top: 15px solid var(--blue-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-45deg);
+        }
+        .circle-inner { transform: rotate(45deg); text-align: center; }
+        .exp-num { font-size: 60px; font-weight: 800; color: var(--blue-primary); line-height: 1; }
+        .exp-text { font-size: 14px; font-weight: 600; text-transform: uppercase; color: #333; }
+
+        .stat-list { text-align: left; }
+        .stat-list div { margin-bottom: 30px; }
+        .stat-list h2 { font-size: 45px; font-weight: 800; color: var(--text-main); margin-bottom: 5px; }
+        .stat-list p { color: var(--text-light); font-weight: 600; text-transform: uppercase; font-size: 13px; }
+
+        /* --- FOOTER --- */
+        footer { background: #111; color: #fff; padding: 80px 8% 30px; }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        .footer-col h4 { font-size: 18px; margin-bottom: 25px; position: relative; padding-bottom: 10px; }
+        .footer-col h4::after { content: ''; width: 40px; height: 2px; background: var(--blue-primary); position: absolute; bottom: 0; left: 0; }
+        .footer-col p { color: #999; font-size: 14px; margin-bottom: 20px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #999; text-decoration: none; font-size: 14px; transition: var(--transition); }
+        .footer-links a:hover { color: var(--blue-primary); padding-left: 5px; }
+        
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { width: 35px; height: 35px; background: #222; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; transition: var(--transition); }
+        .social-icons a:hover { background: var(--blue-primary); }
+
+        .footer-bottom { border-top: 1px solid #222; padding-top: 30px; text-align: center; color: #555; font-size: 13px; }
+
+        /* --- RESPONSIVE LOGIC --- */
+        @media (max-width: 1024px) {
+            .feature-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: #fff;
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.5s;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .hero-content h1 { font-size: 38px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .stats-wrap { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Path<span>Soft</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pages">Pages</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div class="nav-right">
+            <i class="fas fa-search search-icon"></i>
+            <div class="hamburger" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>IT Solutions for <br> Your Business</h1>
+            <p>Since our establishment, we have been delivering high-quality and sustainable software solutions for corporate business purposes.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-blue">Learn More <i class="fas fa-arrow-right"></i></a>
+                <a href="#" class="btn btn-outline">Get in Touch <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <span class="tagline">Areas What We Serve</span>
+        <h2 class="section-title">Our Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon-box icon-1"><i class="fas fa-cog"></i></div>
+                <h3>Corporate Solution</h3>
+                <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in classical Latin literature from 45 BC.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-box icon-2"><i class="fas fa-headset"></i></div>
+                <h3>Call Center Solutions</h3>
+                <p>Offering robust communication tools that ensure your customer support is seamless and effective 24/7.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-box icon-3"><i class="fas fa-cloud"></i></div>
+                <h3>Cloud Development</h3>
+                <p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration.</p>
+            </div>
+        </div>
+        <a href="#" class="btn btn-blue">See All Services <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <section class="section-padding choose-us">
+        <span class="tagline">Some Reasons</span>
+        <h2 class="section-title">Why Choose Us</h2>
+        
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h4><span class="feature-num">01 —</span> High Quality Hardware</h4>
+                <p>We use top-notch hardware to develop the most efficient apps for our customers.</p>
+            </div>
+            <div class="feature-item">
+                <h4><span class="feature-num">02 —</span> Dedicated 24/7 Support</h4>
+                <p>You can rely on our tech support that will gladly solve any app issue you may have.</p>
+            </div>
+            <div class="feature-item">
+                <h4><span class="feature-num">03 —</span> 30-Day Money-back</h4>
+                <p>If you are not satisfied with our apps, we will return your money in the first 30 days.</p>
+            </div>
+            <div class="feature-item">
+                <h4><span class="feature-num">04 —</span> Agile and Fast Working</h4>
+                <p>This type of approach to our work helps our specialists to quickly develop better apps.</p>
+            </div>
+            <div class="feature-item">
+                <h4><span class="feature-num">05 —</span> Some Apps are Free</h4>
+                <p>We also develop free apps that can be downloaded online without any payments.</p>
+            </div>
+            <div class="feature-item">
+                <h4><span class="feature-num">06 —</span> High Level of Usability</h4>
+                <p>All our products have high usability allowing users to easily operate the apps.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-wrap">
+        <div class="experience-circle">
+            <div class="circle-inner">
+                <div class="exp-num">10</div>
+                <div class="exp-text">Years <br> Of Experience</div>
+            </div>
+        </div>
+
+        <div class="stat-list">
+            <div>
+                <h2>2K</h2>
+                <p>Apps Developed</p>
+            </div>
+            <div>
+                <h2>40</h2>
+                <p>Consultants</p>
+            </div>
+            <div>
+                <h2>160</h2>
+                <p>Employers</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color:#fff; margin-bottom: 25px;">Path<span>Soft</span></div>
+                <p>We are a global IT solutions provider committed to delivering excellence through innovation and dedicated support.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#">Data Analytics</a></li>
+                    <li><a href="#">Cyber Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Projects</a></li>
+                    <li><a href="#">Latest News</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-phone"></i> +1-888-777-1234</p>
+                <p><i class="fas fa-envelope"></i> contact@pathsoft.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Tech Avenue, New York</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 PathSoft IT Solutions. Designed for Excellence.
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const spans = menuBtn.querySelectorAll('span');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Animate Hamburger to X
+            if(navLinks.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 6px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(5px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active');
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
